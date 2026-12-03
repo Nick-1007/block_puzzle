@@ -11,7 +11,8 @@
  */
 (function (global) {
   const ANALYTICS_CONFIG = {
-    provider: "none", // "none" | "ga4" | "cloudflare"
+    provider: "gtm", // "none" | "gtm" | "ga4" | "cloudflare"
+    gtmId: "GTM-PB9T4BZ5",
     ga4MeasurementId: "", // 예: "G-XXXXXXXXXX"
     cloudflareToken: "",
   };
@@ -49,7 +50,21 @@
       if (this.initialized) return;
       this.initialized = true;
 
-      if (
+      if (ANALYTICS_CONFIG.provider === "gtm" && ANALYTICS_CONFIG.gtmId) {
+        global.dataLayer = global.dataLayer || [];
+        if (typeof global.gtag !== "function") {
+          global.gtag = function gtag() {
+            global.dataLayer.push(arguments);
+          };
+        }
+        // index.html <head>에 gtm.js가 이미 로드되지 않은 경우에만 동적 삽입
+        const existing = document.querySelector(
+          `script[src*="gtm.js?id=${ANALYTICS_CONFIG.gtmId}"]`
+        );
+        if (!existing) {
+          this._initGTM(ANALYTICS_CONFIG.gtmId);
+        }
+      } else if (
         ANALYTICS_CONFIG.provider === "ga4" &&
         ANALYTICS_CONFIG.ga4MeasurementId &&
         /^G-[A-Z0-9]+$/i.test(ANALYTICS_CONFIG.ga4MeasurementId)
@@ -73,6 +88,9 @@
         saveLocalStats(stats);
       }
 
+      if (ANALYTICS_CONFIG.provider === "gtm" && Array.isArray(global.dataLayer)) {
+        global.dataLayer.push({ event: eventName, ...params });
+      }
       if (typeof global.gtag === "function") {
         global.gtag("event", eventName, params);
       }
@@ -84,9 +102,19 @@
 
     isConfigured() {
       return (
+        (ANALYTICS_CONFIG.provider === "gtm" && Boolean(ANALYTICS_CONFIG.gtmId)) ||
         (ANALYTICS_CONFIG.provider === "ga4" && Boolean(ANALYTICS_CONFIG.ga4MeasurementId)) ||
         (ANALYTICS_CONFIG.provider === "cloudflare" && Boolean(ANALYTICS_CONFIG.cloudflareToken))
       );
+    },
+
+    _initGTM(gtmId) {
+      global.dataLayer = global.dataLayer || [];
+      global.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`;
+      document.head.appendChild(script);
     },
 
     _initGA4(measurementId) {

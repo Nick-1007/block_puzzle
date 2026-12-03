@@ -10,7 +10,7 @@
   - [index.html](index.html): 게임 UI, OG/Twitter 공유 메타태그(`assets/og-cover.jpg`), 스테이지 진행 바/갤러리/감상 모달, 하단 320x50 배너 광고 슬롯(`#ad-banner-slot`), 게임 오버/이어하기/기록 공유 모달, 게임 안내 및 개인정보처리방침 모달
   - [style.css](style.css): 반응형 다크 네온 UI, 해금 스테이지 배경 오버레이 & 글래스모피즘 스타일, 기록 공유 버튼
   - [game.js](game.js): 8x8 퍼즐 엔진, 마우스/터치 드래그(모바일 손가락 오프셋), 줄 클리어 미리보기, 콤보 점수, 파티클, Web Audio 효과음, `localStorage` 최고 점수·해금 스테이지 저장, 점수별 가상 K-pop 아이돌 스테이지 해금(150/500/1,200점), 이어하기(중앙 4x4 비우기), Web Share / 클립보드 점수 공유, 통계 이벤트 전송
-  - [analytics.js](analytics.js): 무료 방문자/플레이 통계 어댑터 (`ga4` / `cloudflare` 전환 구조, `game_start`/`stage_unlock`/`game_over`/`share_score`/`reward_revive` 이벤트)
+  - [analytics.js](analytics.js): 무료 방문자/플레이 통계 어댑터 (`gtm` [`GTM-PB9T4BZ5`] / `ga4` / `cloudflare` 전환 구조, `game_start`/`stage_unlock`/`game_over`/`share_score`/`reward_revive` 이벤트)
   - `assets/`: 오리지널 가상 K-pop 아이돌 `루나(LUNA)` 스테이지 배경 3종 (`stage-1-studio.jpg`, `stage-2-showcase.jpg`, `stage-3-dome.jpg`) 및 링크 공유 썸네일(`og-cover.jpg`)
   - [ads.js](ads.js): 광고 어댑터 (`mock` / `adsense` / `crazygames` 전환 구조)
   - [README.md](README.md): 로컬 실행법, 무료 배포 방법, 수익화 현실 가이드
