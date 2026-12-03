@@ -120,6 +120,8 @@
   const finalScoreEl = document.getElementById("final-score");
   const finalBestEl = document.getElementById("final-best");
   const reviveBtn = document.getElementById("revive-btn");
+  const shareScoreBtn = document.getElementById("share-score-btn");
+  const shareFeedbackEl = document.getElementById("share-feedback");
   const playAgainBtn = document.getElementById("play-again-btn");
 
   const infoModal = document.getElementById("info-modal");
@@ -295,6 +297,10 @@
       applySelectedStage();
       playSound("unlock");
       showFloatingText(`✨ ${newlyUnlocked.shortName} 해금!`);
+      window.AnalyticsManager?.track("stage_unlock", {
+        stage_id: newlyUnlocked.id,
+        score,
+      });
     } else {
       updateStageStripUI();
     }
@@ -878,9 +884,65 @@
     playSound("gameover");
     finalScoreEl.textContent = score.toLocaleString();
     finalBestEl.textContent = bestScore.toLocaleString();
+    shareFeedbackEl.textContent = "";
     reviveBtn.disabled = reviveUsed;
     reviveBtn.style.display = reviveUsed ? "none" : "flex";
     gameoverModal.classList.remove("hidden");
+    window.AnalyticsManager?.track("game_over", {
+      score,
+      best_score: bestScore,
+    });
+  }
+
+  async function shareScore() {
+    const currentStage = getStageById(selectedStageId);
+    const gameUrl = window.location.href.startsWith("http")
+      ? window.location.href
+      : "https://nick-1007.github.io/block_puzzle/";
+    const shareText = [
+      `🎮 NEON GRID 8x8 기록 도전!`,
+      `이번 점수: ${score.toLocaleString()}점 (최고 ${bestScore.toLocaleString()}점)`,
+      `현재 무대: ${currentStage.name}`,
+      `바로 플레이 👉 ${gameUrl}`,
+    ].join("\n");
+
+    window.AnalyticsManager?.track("share_score", {
+      score,
+      best_score: bestScore,
+      stage_id: currentStage.id,
+    });
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "NEON GRID 8x8 - 블록 퍼즐",
+          text: shareText,
+          url: gameUrl,
+        });
+        shareFeedbackEl.textContent = "공유가 완료되었습니다!";
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(shareText);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = shareText;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      shareFeedbackEl.textContent = "기록이 복사되었습니다! 카톡이나 SNS에 붙여넣기 하세요.";
+    } catch {
+      shareFeedbackEl.textContent = "복사에 실패했습니다. 링크를 직접 공유해 주세요.";
+    }
   }
 
   async function handleRevive() {
@@ -916,6 +978,7 @@
 
     playSound("revive");
     showFloatingText("이어하기 완료!");
+    window.AnalyticsManager?.track("reward_revive", { score });
     renderBoard(null);
     renderTray();
   }
@@ -935,6 +998,7 @@
     renderBoard(null);
     renderTray();
     updateScoreUI();
+    window.AnalyticsManager?.track("game_start");
   }
 
   function updateSoundButton() {
@@ -952,6 +1016,7 @@
   restartBtn.addEventListener("click", () => startNewGame(false));
   playAgainBtn.addEventListener("click", () => startNewGame(true));
   reviveBtn.addEventListener("click", handleRevive);
+  shareScoreBtn.addEventListener("click", shareScore);
 
   function renderStageGallery() {
     stageGridEl.innerHTML = "";
@@ -1095,6 +1160,7 @@
   });
 
   // 초기화
+  window.AnalyticsManager?.init();
   window.AdManager?.init();
   updateSoundButton();
   applySelectedStage();

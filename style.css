@@ -555,6 +555,24 @@ body.has-stage-bg .cell {
   color: #fff;
 }
 
+.btn-share {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #bae6fd;
+}
+
+.btn-share:hover {
+  background: rgba(56, 189, 248, 0.22);
+}
+
+.share-feedback {
+  min-height: 18px;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: #34d399;
+  font-weight: 600;
+}
+
 .btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;

@@ -4,7 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>NEON GRID 8x8 - 무료 웹 블록 퍼즐 게임</title>
-  <meta name="description" content="설치 없이 PC와 모바일에서 바로 즐기는 8x8 네온 블록 퍼즐 게임. 가로세로 줄을 맞춰 콤보 최고 점수에 도전하세요!" />
+  <meta name="description" content="설치 없이 PC와 모바일에서 바로 즐기는 8x8 네온 블록 퍼즐 게임. 점수를 올려 가상 K-pop 아이돌 루나(LUNA) 스테이지를 해금해 보세요!" />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="canonical" href="https://nick-1007.github.io/block_puzzle/" />
+
+  <!-- Open Graph / 카카오톡 · SNS 공유 미리보기 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="NEON GRID 8x8" />
+  <meta property="og:title" content="NEON GRID 8x8 - 네온 블록 퍼즐 &amp; LUNA 스테이지" />
+  <meta property="og:description" content="설치 없이 바로 즐기는 8x8 블록 퍼즐! 150점·500점·1,200점을 달성해 가상 아이돌 루나(LUNA) 무대를 해금하세요." />
+  <meta property="og:url" content="https://nick-1007.github.io/block_puzzle/" />
+  <meta property="og:image" content="https://nick-1007.github.io/block_puzzle/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+
+  <!-- Twitter / X 카드 -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NEON GRID 8x8 - 네온 블록 퍼즐" />
+  <meta name="twitter:description" content="설치 없이 바로 즐기는 8x8 블록 퍼즐! 콤보 최고 점수에 도전하세요." />
+  <meta name="twitter:image" content="https://nick-1007.github.io/block_puzzle/assets/og-cover.jpg" />
+
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Crect x='10' y='10' width='18' height='18' rx='4' fill='%2338bdf8'/%3E%3Crect x='36' y='10' width='18' height='18' rx='4' fill='%23a855f7'/%3E%3Crect x='10' y='36' width='18' height='18' rx='4' fill='%2334d399'/%3E%3Crect x='36' y='36' width='18' height='18' rx='4' fill='%23fbbf24'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -107,8 +127,12 @@
         <button id="revive-btn" class="btn btn-accent">
           ▶ 보드 일부 비우고 이어하기 <small>(리워드 광고 슬롯)</small>
         </button>
+        <button id="share-score-btn" class="btn btn-share">
+          📤 내 기록 공유하기
+        </button>
         <button id="play-again-btn" class="btn btn-primary">다시 시작하기</button>
       </div>
+      <p id="share-feedback" class="share-feedback" aria-live="polite"></p>
     </div>
   </div>
 
@@ -168,15 +192,16 @@
 
         <h3 id="privacy-section">개인정보처리방침 (Privacy Policy)</h3>
         <p>
-          본 웹사이트(NEON GRID 8x8)는 별도의 회원가입이나 서버 저장 없이 브라우저 내부(localStorage)에만 최고 점수 및 사운드 설정을 저장합니다.
+          본 웹사이트(NEON GRID 8x8)는 별도의 회원가입이나 서버 저장 없이 브라우저 내부(localStorage)에만 최고 점수, 스테이지 해금 내역 및 사운드 설정을 저장합니다.
         </p>
         <p>
-          향후 Google AdSense 등 제3자 광고 서비스가 연동될 경우, 광고 제공업체가 맞춤형 광고 제공을 위해 쿠키를 사용할 수 있습니다. 사용자는 브라우저 설정 또는 Google 광고 설정을 통해 맞춤형 광고를 거부할 수 있습니다.
+          방문자 수 및 게임 이용 통계 파악을 위해 Google Analytics 등 익명화된 웹 분석 도구가 연동될 수 있으며, 향후 Google AdSense 등 제3자 광고 서비스 연동 시 광고 제공업체가 맞춤형 광고 제공을 위해 쿠키를 사용할 수 있습니다. 사용자는 브라우저 설정 또는 Google 광고 설정을 통해 맞춤형 광고를 거부할 수 있습니다.
         </p>
       </div>
     </div>
   </div>
 
+  <script src="analytics.js"></script>
   <script src="ads.js"></script>
   <script src="game.js"></script>
 </body>
