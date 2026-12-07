@@ -736,7 +736,9 @@
       const rows = piece.matrix.length;
       const cols = piece.matrix[0].length;
       const maxDim = Math.max(rows, cols);
-      const thumbCellSize = maxDim >= 5 ? 14 : maxDim === 4 ? 17 : 20;
+      const compact = window.innerHeight < 760;
+      const baseThumb = maxDim >= 5 ? 14 : maxDim === 4 ? 17 : 20;
+      const thumbCellSize = compact ? Math.round(baseThumb * 0.78) : baseThumb;
 
       const grid = document.createElement("div");
       grid.className = "piece-grid";
@@ -1500,6 +1502,7 @@
 
   window.addEventListener("resize", () => {
     resizeFxCanvas();
+    renderTray();
   });
 
   // 초기화

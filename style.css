@@ -11,7 +11,7 @@
   --accent-2: #a855f7;
   --gold: #fbbf24;
   --danger: #fb7185;
-  --cell-size: min(44px, 10.2vw);
+  --cell-size: clamp(24px, min(10.2vw, 4.9dvh), 44px);
   --board-gap: 4px;
 }
 
@@ -713,6 +713,53 @@ body.has-stage-bg .cell {
 .reroll-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+}
+
+@media (max-height: 760px) {
+  .app-shell {
+    padding: 6px 12px 6px;
+    gap: 5px;
+  }
+
+  .score-card {
+    padding: 4px 10px;
+  }
+
+  .score-card strong {
+    font-size: 1.12rem;
+  }
+
+  .stage-strip {
+    padding: 5px 10px;
+    gap: 4px;
+  }
+
+  .mission-pill,
+  .reroll-btn {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+  }
+
+  .game-stage {
+    gap: 6px;
+  }
+
+  .board-wrapper {
+    padding: 6px;
+  }
+
+  .tray {
+    min-height: 74px;
+    padding: 6px;
+  }
+
+  .tray-slot {
+    min-height: 62px;
+  }
+
+  .ad-banner-slot {
+    min-height: 44px;
+  }
 }
 
 @media (min-width: 768px) {
