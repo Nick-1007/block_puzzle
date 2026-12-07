@@ -26,14 +26,17 @@
     activeMode: "mock",
     cgReady: false,
     gameplayActive: false,
+    portalMuted: false,
     audioHooks: {
       onPauseAudio: null,
       onResumeAudio: null,
+      onPortalMuteChange: null,
     },
 
     async init(hooks = {}) {
       this.audioHooks.onPauseAudio = hooks.onPauseAudio || null;
       this.audioHooks.onResumeAudio = hooks.onResumeAudio || null;
+      this.audioHooks.onPortalMuteChange = hooks.onPortalMuteChange || null;
 
       const wantCrazyGames =
         AD_CONFIG.mode === "crazygames" ||
@@ -46,6 +49,7 @@
           if (env !== "disabled") {
             this.activeMode = "crazygames";
             this.cgReady = true;
+            this._bindPortalMuteListener();
             this._hideExternalBannerSlot();
             return;
           }
@@ -58,6 +62,27 @@
         this.activeMode = "adsense";
       } else {
         this.activeMode = "mock";
+      }
+    },
+
+    _bindPortalMuteListener() {
+      try {
+        const gameApi = global.CrazyGames?.SDK?.game;
+        if (!gameApi) return;
+        if (gameApi.settings && typeof gameApi.settings.muteAudio === "boolean") {
+          this.portalMuted = gameApi.settings.muteAudio;
+          this.audioHooks.onPortalMuteChange?.(this.portalMuted);
+        }
+        if (typeof gameApi.addSettingsChangeListener === "function") {
+          gameApi.addSettingsChangeListener((newSettings) => {
+            if (typeof newSettings?.muteAudio === "boolean") {
+              this.portalMuted = newSettings.muteAudio;
+              this.audioHooks.onPortalMuteChange?.(this.portalMuted);
+            }
+          });
+        }
+      } catch {
+        // ignore
       }
     },
 

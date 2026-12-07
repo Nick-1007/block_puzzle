@@ -8,11 +8,18 @@
 
   const I18N = {
     ko: {
-      pageTitle: "NEON GRID 8x8 - 무료 웹 블록 퍼즐 게임",
+      pageTitle: "NEON POP: LUNA - 8x8 블록 퍼즐",
       nextUnlock: (n) => `다음 해금 ${n.toLocaleString()}점`,
       allUnlocked: "모든 스테이지 해금 완료 ★",
       stageUnlockedToast: (name) => `✨ ${name} 해금!`,
       lineClearCombo: (lines, comboN, pts) => `${lines}줄 클리어! COMBO x${comboN} (+${pts})`,
+      feverStartToast: "🔥 FEVER x2! (3턴간 점수 2배)",
+      feverBadge: (turns) => `🔥 FEVER x2 (${turns})`,
+      missionPrefix: "🎯 미션:",
+      missionDoneAll: "🏆 모든 미션 완료! 자유 플레이",
+      missionRewardToast: (pts) => `🎯 미션 달성! +${pts}점`,
+      rerollBtn: (left) => `🔄 교체 (${left})`,
+      rerollToast: "🔄 블록 교체 완료!",
       revivedToast: "이어하기 완료!",
       guideLink: "게임 방법",
       privacyLink: "개인정보처리방침",
@@ -35,10 +42,10 @@
       viewBtn: "감상",
       previewUsingBtn: "현재 적용 중인 배경 ✓",
       previewUseBtn: "이 배경 적용하기",
-      shareTitle: "NEON GRID 8x8 - 블록 퍼즐",
+      shareTitle: "NEON POP: LUNA - 8x8 블록 퍼즐",
       shareText: (s, b, stageName, url) =>
         [
-          "🎮 NEON GRID 8x8 기록 도전!",
+          "🎮 NEON POP: LUNA 기록 도전!",
           `이번 점수: ${s.toLocaleString()}점 (최고 ${b.toLocaleString()}점)`,
           `현재 무대: ${stageName}`,
           `바로 플레이 👉 ${url}`,
@@ -51,22 +58,28 @@
         <h3>게임 방법</h3>
         <ul>
           <li>아래 3개의 블록 중 하나를 드래그해 8x8 보드 위에 올려놓으세요.</li>
-          <li>가로 또는 세로 8칸을 가득 채우면 줄이 사라지며 점수를 얻습니다.</li>
-          <li>여러 줄을 동시에 지우거나 연속 턴에 줄을 지우면 <strong>콤보 보너스</strong>가 적용됩니다.</li>
+          <li><strong>피버 x2</strong>: 한 번에 2줄 이상 지우거나 3콤보를 달성하면 3턴 동안 줄 클리어 점수가 2배가 됩니다!</li>
+          <li><strong>블록 교체</strong>: 한 판에 1회(이어하기 시 +1회) 남은 블록을 새로 뽑을 수 있습니다.</li>
           <li>150점 · 500점 · 1,200점을 달성하면 가상 K-pop 아이돌 <strong>루나(LUNA)</strong> 스테이지 배경이 해금됩니다.</li>
-          <li>게임 당 1회 이어하기 기능을 통해 위기를 넘길 수 있습니다.</li>
         </ul>
         <h3 id="privacy-section">개인정보처리방침 (Privacy Policy)</h3>
-        <p>본 웹사이트(NEON GRID 8x8)는 별도의 회원가입이나 서버 저장 없이 브라우저 내부(localStorage)에만 최고 점수, 스테이지 해금 내역 및 사운드 설정을 저장합니다.</p>
+        <p>본 웹사이트(NEON POP: LUNA)는 별도의 회원가입이나 서버 저장 없이 브라우저 내부(localStorage)에만 최고 점수, 스테이지 해금 내역 및 사운드 설정을 저장합니다.</p>
         <p>방문자 통계 및 광고 제공을 위해 제3자 분석/광고 SDK가 사용될 수 있으며, 사용자는 브라우저 설정을 통해 쿠키를 관리할 수 있습니다.</p>
       `,
     },
     en: {
-      pageTitle: "NEON GRID 8x8 - Free Block Puzzle Game",
+      pageTitle: "NEON POP: LUNA - 8x8 Block Puzzle",
       nextUnlock: (n) => `Next unlock: ${n.toLocaleString()}`,
       allUnlocked: "All Stages Unlocked ★",
       stageUnlockedToast: (name) => `✨ ${name} Unlocked!`,
       lineClearCombo: (lines, comboN, pts) => `${lines} Lines! COMBO x${comboN} (+${pts})`,
+      feverStartToast: "🔥 FEVER x2! (3 Turns Double Score)",
+      feverBadge: (turns) => `🔥 FEVER x2 (${turns})`,
+      missionPrefix: "🎯 Mission:",
+      missionDoneAll: "🏆 All Missions Cleared!",
+      missionRewardToast: (pts) => `🎯 Mission Clear! +${pts}`,
+      rerollBtn: (left) => `🔄 Swap (${left})`,
+      rerollToast: "🔄 Blocks Swapped!",
       revivedToast: "Center Cleared!",
       guideLink: "How to Play",
       privacyLink: "Privacy Policy",
@@ -89,10 +102,10 @@
       viewBtn: "View",
       previewUsingBtn: "Currently Active ✓",
       previewUseBtn: "Use This Backdrop",
-      shareTitle: "NEON GRID 8x8 - Block Puzzle",
+      shareTitle: "NEON POP: LUNA - 8x8 Block Puzzle",
       shareText: (s, b, stageName, url) =>
         [
-          "🎮 NEON GRID 8x8 Challenge!",
+          "🎮 NEON POP: LUNA Challenge!",
           `Score: ${s.toLocaleString()} (Best: ${b.toLocaleString()})`,
           `Stage: ${stageName}`,
           `Play now 👉 ${url}`,
@@ -104,18 +117,44 @@
       infoHtml: `
         <h3>How to Play</h3>
         <ul>
-          <li>Drag any of the 3 blocks onto the 8x8 neon grid.</li>
-          <li>Fill a full row or column of 8 cells to clear lines and score points.</li>
-          <li>Clear multiple lines at once or on consecutive turns for <strong>Combo Bonuses</strong>.</li>
+          <li>Drag any of the 3 blocks onto the 8x8 neon grid to fill rows or columns.</li>
+          <li><strong>FEVER x2</strong>: Clear 2+ lines at once or hit a 3x Combo to trigger 3 turns of double line-clear points!</li>
+          <li><strong>Swap Blocks</strong>: Refresh remaining tray pieces once per run (+1 on Continue).</li>
           <li>Reach 150, 500, and 1,200 points to unlock virtual K-pop idol <strong>LUNA</strong> stage backdrops.</li>
-          <li>Use Continue once per game to clear the center 4x4 area.</li>
         </ul>
         <h3 id="privacy-section">Privacy Policy</h3>
-        <p>NEON GRID 8x8 stores your high score, unlocked stages, language, and sound preference locally in your browser (localStorage) without requiring registration.</p>
+        <p>NEON POP: LUNA stores your high score, unlocked stages, language, and sound preference locally in your browser (localStorage) without requiring registration.</p>
         <p>When hosted on web game portals or paired with analytics/ad services, third-party SDKs may process anonymous usage or ad delivery data under their respective privacy policies.</p>
       `,
     },
   };
+
+  const MISSIONS = [
+    {
+      id: "double_clear",
+      reward: 50,
+      label: { ko: "한 번에 2줄 지우기 (+50)", en: "Clear 2+ lines at once (+50)" },
+      check: (ctx) => ctx.totalLines >= 2,
+    },
+    {
+      id: "combo_3",
+      reward: 80,
+      label: { ko: "콤보 x3 달성하기 (+80)", en: "Reach Combo x3 (+80)" },
+      check: (ctx) => ctx.combo >= 3,
+    },
+    {
+      id: "score_300",
+      reward: 100,
+      label: { ko: "300점 돌파하기 (+100)", en: "Reach 300 points (+100)" },
+      check: (ctx) => ctx.score >= 300,
+    },
+    {
+      id: "score_800",
+      reward: 150,
+      label: { ko: "800점 돌파하기 (+150)", en: "Reach 800 points (+150)" },
+      check: (ctx) => ctx.score >= 800,
+    },
+  ];
 
   const STAGES = [
     {
@@ -226,6 +265,8 @@
   const stageNextLabelEl = document.getElementById("stage-next-label");
   const stageProgressFillEl = document.getElementById("stage-progress-fill");
   const stageBgImageEl = document.getElementById("stage-bg-image");
+  const missionPillEl = document.getElementById("mission-pill");
+  const rerollBtn = document.getElementById("reroll-btn");
   const langBtn = document.getElementById("lang-btn");
   const soundBtn = document.getElementById("sound-btn");
   const restartBtn = document.getElementById("restart-btn");
@@ -264,10 +305,14 @@
   let selectedStageId = loadSelectedStage(unlockedStages);
   let previewStageId = null;
   let combo = 0;
+  let feverTurns = 0;
+  let missionIdx = 0;
+  let rerollsLeft = 1;
   let reviveUsed = false;
   let isAnimating = false;
   let soundEnabled = loadSoundPreference();
   let adMuted = false;
+  let portalMuted = false;
   let audioCtx = null;
 
   // 드래그 상태
@@ -438,9 +483,41 @@
     document.getElementById("info-title").textContent = dict.infoTitle;
     document.getElementById("info-content").innerHTML = dict.infoHtml;
 
+    updateMissionAndRerollUI();
     updateStageStripUI();
     if (!stageModal.classList.contains("hidden")) {
       renderStageGallery();
+    }
+  }
+
+  function updateMissionAndRerollUI() {
+    const dict = t();
+    if (missionIdx >= MISSIONS.length) {
+      missionPillEl.textContent = dict.missionDoneAll;
+      missionPillEl.classList.add("done");
+    } else {
+      const m = MISSIONS[missionIdx];
+      missionPillEl.textContent = `${dict.missionPrefix} ${m.label[lang]}`;
+      missionPillEl.classList.remove("done");
+    }
+
+    rerollBtn.textContent = dict.rerollBtn(rerollsLeft);
+    rerollBtn.disabled = rerollsLeft <= 0 || isAnimating || tray.every((p) => p === null);
+  }
+
+  function checkMissions(totalLines) {
+    if (missionIdx >= MISSIONS.length) return;
+    const m = MISSIONS[missionIdx];
+    if (m.check({ totalLines, combo, score })) {
+      score += m.reward;
+      missionIdx += 1;
+      playSound("unlock");
+      showFloatingText(t().missionRewardToast(m.reward));
+      window.AnalyticsManager?.track("mission_clear", {
+        mission_id: m.id,
+        reward: m.reward,
+      });
+      updateMissionAndRerollUI();
     }
   }
 
@@ -491,7 +568,7 @@
 
   // Web Audio API 효과음 합성 (외부 오디오 파일 불필요)
   function ensureAudioCtx() {
-    if (!soundEnabled || adMuted) return null;
+    if (!soundEnabled || adMuted || portalMuted) return null;
     if (!audioCtx) {
       const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
       if (AudioContextCtor) {
@@ -930,9 +1007,24 @@
 
     if (totalLines > 0) {
       combo += 1;
-      const lineBonus = totalLines * totalLines * 10 * combo;
+      const wasFever = feverTurns > 0;
+      const feverMult = wasFever ? 2 : 1;
+      const lineBonus = totalLines * totalLines * 10 * combo * feverMult;
       score += lineBonus;
       playSound("clear", combo);
+
+      if (wasFever) {
+        feverTurns = Math.max(0, feverTurns - 1);
+      }
+      if (!wasFever && (combo >= 3 || totalLines >= 2)) {
+        feverTurns = 3;
+        showFloatingText(t().feverStartToast);
+      } else {
+        const msg = combo > 1 ? t().lineClearCombo(totalLines, combo, lineBonus) : `+${lineBonus}`;
+        showFloatingText(msg);
+      }
+
+      checkMissions(totalLines);
 
       const cellsToClear = new Map();
       clearRows.forEach((r) => {
@@ -953,9 +1045,6 @@
         spawnCellParticles(r, c, PALETTE[Math.max(0, colorIdx)].particle);
       });
 
-      const msg = combo > 1 ? t().lineClearCombo(totalLines, combo, lineBonus) : `+${lineBonus}`;
-      showFloatingText(msg);
-
       setTimeout(() => {
         cellsToClear.forEach(([r, c]) => {
           board[r][c] = -1;
@@ -966,6 +1055,10 @@
       }, 220);
     } else {
       combo = 0;
+      if (feverTurns > 0) {
+        feverTurns = Math.max(0, feverTurns - 1);
+      }
+      checkMissions(0);
       playSound("place");
       afterTurnUpdate();
     }
@@ -994,14 +1087,21 @@
     scoreEl.textContent = score.toLocaleString();
     bestEl.textContent = bestScore.toLocaleString();
 
-    if (combo > 1) {
+    comboPillEl.classList.remove("active", "fever");
+    boardWrapperEl.classList.remove("fever-active");
+
+    if (feverTurns > 0) {
+      comboPillEl.textContent = t().feverBadge(feverTurns);
+      comboPillEl.classList.add("fever");
+      boardWrapperEl.classList.add("fever-active");
+    } else if (combo > 1) {
       comboPillEl.textContent = `COMBO x${combo}`;
       comboPillEl.classList.add("active");
     } else {
       comboPillEl.textContent = "COMBO x1";
-      comboPillEl.classList.remove("active");
     }
 
+    updateMissionAndRerollUI();
     checkStageUnlocks();
   }
 
@@ -1156,12 +1256,45 @@
       }
     }
 
+    rerollsLeft += 1;
     playSound("revive");
     showFloatingText(t().revivedToast);
     window.AnalyticsManager?.track("reward_revive", { score });
     renderBoard(null);
     renderTray();
+    updateMissionAndRerollUI();
     window.AdManager?.gameplayStart();
+  }
+
+  function handleReroll() {
+    if (rerollsLeft <= 0 || isAnimating || tray.every((p) => p === null)) return;
+    rerollsLeft -= 1;
+
+    for (let i = 0; i < 3; i++) {
+      if (tray[i] !== null) {
+        const shape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
+        tray[i] = {
+          matrix: shape.matrix,
+          colorIdx: Math.floor(Math.random() * PALETTE.length),
+        };
+      }
+    }
+
+    if (!hasAnyValidMove()) {
+      const firstNonEmpty = tray.findIndex((p) => p !== null);
+      if (firstNonEmpty >= 0) {
+        tray[firstNonEmpty] = {
+          matrix: [[1]],
+          colorIdx: Math.floor(Math.random() * PALETTE.length),
+        };
+      }
+    }
+
+    playSound("pickup");
+    showFloatingText(t().rerollToast);
+    window.AnalyticsManager?.track("reroll_tray", { score });
+    renderTray();
+    updateMissionAndRerollUI();
   }
 
   async function startNewGame(withInterstitial = false) {
@@ -1172,6 +1305,9 @@
     board = createEmptyBoard();
     score = 0;
     combo = 0;
+    feverTurns = 0;
+    missionIdx = 0;
+    rerollsLeft = 1;
     reviveUsed = false;
     isAnimating = false;
     gameoverModal.classList.add("hidden");
@@ -1195,6 +1331,7 @@
     if (soundEnabled) playSound("pickup");
   });
 
+  rerollBtn.addEventListener("click", handleReroll);
   restartBtn.addEventListener("click", () => startNewGame(false));
   playAgainBtn.addEventListener("click", () => startNewGame(true));
   reviveBtn.addEventListener("click", handleRevive);
@@ -1374,6 +1511,9 @@
       },
       onResumeAudio: () => {
         adMuted = false;
+      },
+      onPortalMuteChange: (muted) => {
+        portalMuted = muted;
       },
     });
     updateSoundButton();

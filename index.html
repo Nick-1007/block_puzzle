@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NEON GRID 8x8 - 무료 웹 블록 퍼즐 게임</title>
-  <meta name="description" content="설치 없이 PC와 모바일에서 바로 즐기는 8x8 네온 블록 퍼즐 게임. 점수를 올려 가상 K-pop 아이돌 루나(LUNA) 스테이지를 해금해 보세요!" />
+  <title>NEON POP: LUNA - 8x8 Block Puzzle</title>
+  <meta name="description" content="설치 없이 PC와 모바일에서 바로 즐기는 8x8 네온 블록 퍼즐 게임. 피버 모드와 미션을 달성해 가상 K-pop 아이돌 루나(LUNA) 스테이지를 해금하세요!" />
   <meta name="theme-color" content="#0b1020" />
   <link rel="canonical" href="https://nick-1007.github.io/block_puzzle/" />
 
   <!-- Open Graph / 카카오톡 · SNS 공유 미리보기 -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ko_KR" />
-  <meta property="og:site_name" content="NEON GRID 8x8" />
-  <meta property="og:title" content="NEON GRID 8x8 - 네온 블록 퍼즐 &amp; LUNA 스테이지" />
-  <meta property="og:description" content="설치 없이 바로 즐기는 8x8 블록 퍼즐! 150점·500점·1,200점을 달성해 가상 아이돌 루나(LUNA) 무대를 해금하세요." />
+  <meta property="og:site_name" content="NEON POP: LUNA" />
+  <meta property="og:title" content="NEON POP: LUNA - 네온 블록 퍼즐 &amp; 아이돌 스테이지" />
+  <meta property="og:description" content="피버 x2 &amp; 콤보로 150점·500점·1,200점을 달성해 가상 아이돌 루나(LUNA) 무대를 해금하세요!" />
   <meta property="og:url" content="https://nick-1007.github.io/block_puzzle/" />
   <meta property="og:image" content="https://nick-1007.github.io/block_puzzle/assets/og-cover.jpg" />
   <meta property="og:image:width" content="1280" />
@@ -21,8 +21,8 @@
 
   <!-- Twitter / X 카드 -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="NEON GRID 8x8 - 네온 블록 퍼즐" />
-  <meta name="twitter:description" content="설치 없이 바로 즐기는 8x8 블록 퍼즐! 콤보 최고 점수에 도전하세요." />
+  <meta name="twitter:title" content="NEON POP: LUNA - 8x8 Block Puzzle" />
+  <meta name="twitter:description" content="Combo, Fever x2, and unlock LUNA virtual K-pop stages in this 8x8 neon block puzzle!" />
   <meta name="twitter:image" content="https://nick-1007.github.io/block_puzzle/assets/og-cover.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Crect x='10' y='10' width='18' height='18' rx='4' fill='%2338bdf8'/%3E%3Crect x='36' y='10' width='18' height='18' rx='4' fill='%23a855f7'/%3E%3Crect x='10' y='36' width='18' height='18' rx='4' fill='%2334d399'/%3E%3Crect x='36' y='36' width='18' height='18' rx='4' fill='%23fbbf24'/%3E%3C/svg%3E" />
@@ -60,7 +60,7 @@
     <header class="top-bar">
       <div class="brand">
         <span class="logo-dot"></span>
-        <h1>NEON GRID <span class="badge">8x8</span></h1>
+        <h1>NEON POP <span class="badge">LUNA</span></h1>
       </div>
       <div class="controls">
         <button id="lang-btn" class="icon-btn lang-btn" aria-label="언어 전환" title="Language">EN</button>
@@ -93,6 +93,12 @@
         <div class="stage-progress-fill" id="stage-progress-fill"></div>
       </div>
     </button>
+
+    <!-- 미션 & 블록 교체 바 -->
+    <div class="hud-subrow">
+      <div id="mission-pill" class="mission-pill" aria-live="polite">🎯 미션: 한 번에 2줄 지우기 (+50)</div>
+      <button id="reroll-btn" class="reroll-btn" type="button">🔄 교체 (1)</button>
+    </div>
 
     <!-- 게임 보드 영역 -->
     <main class="game-stage">
