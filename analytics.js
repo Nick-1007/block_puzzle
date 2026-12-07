@@ -43,12 +43,23 @@
     }
   }
 
+  function isPortalHost() {
+    try {
+      const host = global.location?.hostname || "";
+      const search = global.location?.search || "";
+      return /(^|\.)crazygames\.(com|dev)$/i.test(host) || search.includes("cg=1");
+    } catch {
+      return false;
+    }
+  }
+
   const AnalyticsManager = {
     initialized: false,
 
     init() {
       if (this.initialized) return;
       this.initialized = true;
+      if (isPortalHost()) return;
 
       if (ANALYTICS_CONFIG.provider === "gtm" && ANALYTICS_CONFIG.gtmId) {
         global.dataLayer = global.dataLayer || [];

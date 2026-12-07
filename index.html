@@ -28,13 +28,24 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Crect x='10' y='10' width='18' height='18' rx='4' fill='%2338bdf8'/%3E%3Crect x='36' y='10' width='18' height='18' rx='4' fill='%23a855f7'/%3E%3Crect x='10' y='36' width='18' height='18' rx='4' fill='%2334d399'/%3E%3Crect x='36' y='36' width='18' height='18' rx='4' fill='%23fbbf24'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
 
-  <!-- Google Analytics 4 (G-C7W56PV30Z) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C7W56PV30Z"></script>
+  <!-- CrazyGames HTML5 SDK v3 -->
+  <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+
+  <!-- Google Analytics 4 (G-C7W56PV30Z) - 포털 호스트에서는 자동 비활성화 -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-C7W56PV30Z');
+    (function () {
+      var h = window.location && window.location.hostname || "";
+      var q = window.location && window.location.search || "";
+      if (/(^|\.)crazygames\.(com|dev)$/i.test(h) || q.indexOf("cg=1") !== -1) return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag(){ window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", "G-C7W56PV30Z");
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=G-C7W56PV30Z";
+      document.head.appendChild(s);
+    })();
   </script>
 </head>
 <body>
@@ -52,6 +63,7 @@
         <h1>NEON GRID <span class="badge">8x8</span></h1>
       </div>
       <div class="controls">
+        <button id="lang-btn" class="icon-btn lang-btn" aria-label="언어 전환" title="Language">EN</button>
         <button id="stage-header-btn" class="icon-btn stage-icon-btn" aria-label="스테이지 배경 선택" title="스테이지 배경">★</button>
         <button id="sound-btn" class="icon-btn" aria-label="효과음 켜기/끄기" title="효과음">🔊</button>
         <button id="restart-btn" class="icon-btn" aria-label="새 게임" title="새 게임">↻</button>
@@ -121,20 +133,21 @@
   <div id="gameover-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
     <div class="modal-card">
       <h2 id="gameover-title">GAME OVER</h2>
-      <p class="modal-sub">더 이상 놓을 수 있는 블록이 없습니다.</p>
+      <p id="gameover-sub" class="modal-sub">더 이상 놓을 수 있는 블록이 없습니다.</p>
       <div class="final-scores">
         <div>
-          <span>이번 점수</span>
+          <span id="final-score-label">이번 점수</span>
           <strong id="final-score">0</strong>
         </div>
         <div>
-          <span>최고 기록</span>
+          <span id="final-best-label">최고 기록</span>
           <strong id="final-best">0</strong>
         </div>
       </div>
       <div class="modal-actions">
         <button id="revive-btn" class="btn btn-accent">
-          ▶ 보드 일부 비우고 이어하기 <small>(리워드 광고 슬롯)</small>
+          <span id="revive-label">▶ 보드 일부 비우고 이어하기</span>
+          <small id="revive-sub">(리워드 광고)</small>
         </button>
         <button id="share-score-btn" class="btn btn-share">
           📤 내 기록 공유하기
@@ -145,12 +158,20 @@
     </div>
   </div>
 
-  <!-- 리워드 광고 시뮬레이션 오버레이 (실제 SDK 연동 시 SDK 오버레이로 대체) -->
+  <!-- 리워드 광고 시뮬레이션 오버레이 (로컬 테스트용) -->
   <div id="reward-ad-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="reward-title">
     <div class="modal-card">
       <h2 id="reward-title">리워드 광고 테스트</h2>
-      <p class="modal-sub">실제 서비스에서는 CrazyGames / AdSense 게임 광고가 표시됩니다.</p>
+      <p id="reward-sub" class="modal-sub">실제 포털 서비스에서는 광고가 표시됩니다.</p>
       <div class="reward-timer" id="reward-timer">2</div>
+    </div>
+  </div>
+
+  <!-- 광고 요청 중 입력 잠금 오버레이 (CrazyGames QA 필수) -->
+  <div id="ad-blocking-overlay" class="modal hidden" role="status" aria-live="polite">
+    <div class="modal-card ad-blocking-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="ad-blocking-text" class="modal-sub">광고를 불러오는 중입니다...</p>
     </div>
   </div>
 
@@ -160,7 +181,7 @@
       <div class="modal-header">
         <div>
           <h2 id="stage-modal-title">루나(LUNA) 네온 스테이지</h2>
-          <p class="modal-sub stage-modal-sub">점수를 달성할 때마다 오리지널 가상 아이돌 배경이 해금됩니다.</p>
+          <p id="stage-modal-sub" class="modal-sub stage-modal-sub">점수를 달성할 때마다 오리지널 가상 아이돌 배경이 해금됩니다.</p>
         </div>
         <button id="close-stage-btn" class="icon-btn" aria-label="닫기">✕</button>
       </div>
@@ -189,7 +210,7 @@
         <h2 id="info-title">게임 안내 &amp; 개인정보처리방침</h2>
         <button id="close-info-btn" class="icon-btn" aria-label="닫기">✕</button>
       </div>
-      <div class="info-content">
+      <div id="info-content" class="info-content">
         <h3>게임 방법</h3>
         <ul>
           <li>아래 3개의 블록 중 하나를 드래그해 8x8 보드 위에 올려놓으세요.</li>

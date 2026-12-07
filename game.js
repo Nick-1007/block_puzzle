@@ -4,41 +4,165 @@
   const STORAGE_KEY_SOUND = "neon_grid_8x8_sound_v1";
   const STORAGE_KEY_UNLOCKED = "neon_grid_8x8_unlocked_stages_v1";
   const STORAGE_KEY_SELECTED_STAGE = "neon_grid_8x8_selected_stage_v1";
+  const STORAGE_KEY_LANG = "neon_grid_8x8_lang_v1";
+
+  const I18N = {
+    ko: {
+      pageTitle: "NEON GRID 8x8 - 무료 웹 블록 퍼즐 게임",
+      nextUnlock: (n) => `다음 해금 ${n.toLocaleString()}점`,
+      allUnlocked: "모든 스테이지 해금 완료 ★",
+      stageUnlockedToast: (name) => `✨ ${name} 해금!`,
+      lineClearCombo: (lines, comboN, pts) => `${lines}줄 클리어! COMBO x${comboN} (+${pts})`,
+      revivedToast: "이어하기 완료!",
+      guideLink: "게임 방법",
+      privacyLink: "개인정보처리방침",
+      gameoverSub: "더 이상 놓을 수 있는 블록이 없습니다.",
+      finalScoreLabel: "이번 점수",
+      finalBestLabel: "최고 기록",
+      reviveLabel: "▶ 보드 일부 비우고 이어하기",
+      reviveSub: "(리워드 광고)",
+      shareBtn: "📤 내 기록 공유하기",
+      playAgainBtn: "다시 시작하기",
+      rewardTitle: "리워드 광고 테스트",
+      rewardSub: "실제 포털 서비스에서는 광고가 표시됩니다.",
+      adBlockingText: "광고를 불러오는 중입니다...",
+      stageModalTitle: "루나(LUNA) 네온 스테이지",
+      stageModalSub: "점수를 달성할 때마다 오리지널 가상 아이돌 배경이 해금됩니다.",
+      lockScore: (n) => `${n.toLocaleString()}점 해금`,
+      lockedBtn: "잠금",
+      activeBtn: "적용 중 ✓",
+      applyBtn: "적용하기",
+      viewBtn: "감상",
+      previewUsingBtn: "현재 적용 중인 배경 ✓",
+      previewUseBtn: "이 배경 적용하기",
+      shareTitle: "NEON GRID 8x8 - 블록 퍼즐",
+      shareText: (s, b, stageName, url) =>
+        [
+          "🎮 NEON GRID 8x8 기록 도전!",
+          `이번 점수: ${s.toLocaleString()}점 (최고 ${b.toLocaleString()}점)`,
+          `현재 무대: ${stageName}`,
+          `바로 플레이 👉 ${url}`,
+        ].join("\n"),
+      shareDone: "공유가 완료되었습니다!",
+      shareCopied: "기록이 복사되었습니다! 카톡이나 SNS에 붙여넣기 하세요.",
+      shareFailed: "복사에 실패했습니다. 링크를 직접 공유해 주세요.",
+      infoTitle: "게임 안내 & 개인정보처리방침",
+      infoHtml: `
+        <h3>게임 방법</h3>
+        <ul>
+          <li>아래 3개의 블록 중 하나를 드래그해 8x8 보드 위에 올려놓으세요.</li>
+          <li>가로 또는 세로 8칸을 가득 채우면 줄이 사라지며 점수를 얻습니다.</li>
+          <li>여러 줄을 동시에 지우거나 연속 턴에 줄을 지우면 <strong>콤보 보너스</strong>가 적용됩니다.</li>
+          <li>150점 · 500점 · 1,200점을 달성하면 가상 K-pop 아이돌 <strong>루나(LUNA)</strong> 스테이지 배경이 해금됩니다.</li>
+          <li>게임 당 1회 이어하기 기능을 통해 위기를 넘길 수 있습니다.</li>
+        </ul>
+        <h3 id="privacy-section">개인정보처리방침 (Privacy Policy)</h3>
+        <p>본 웹사이트(NEON GRID 8x8)는 별도의 회원가입이나 서버 저장 없이 브라우저 내부(localStorage)에만 최고 점수, 스테이지 해금 내역 및 사운드 설정을 저장합니다.</p>
+        <p>방문자 통계 및 광고 제공을 위해 제3자 분석/광고 SDK가 사용될 수 있으며, 사용자는 브라우저 설정을 통해 쿠키를 관리할 수 있습니다.</p>
+      `,
+    },
+    en: {
+      pageTitle: "NEON GRID 8x8 - Free Block Puzzle Game",
+      nextUnlock: (n) => `Next unlock: ${n.toLocaleString()}`,
+      allUnlocked: "All Stages Unlocked ★",
+      stageUnlockedToast: (name) => `✨ ${name} Unlocked!`,
+      lineClearCombo: (lines, comboN, pts) => `${lines} Lines! COMBO x${comboN} (+${pts})`,
+      revivedToast: "Center Cleared!",
+      guideLink: "How to Play",
+      privacyLink: "Privacy Policy",
+      gameoverSub: "No valid moves remaining.",
+      finalScoreLabel: "Score",
+      finalBestLabel: "Best",
+      reviveLabel: "▶ Clear Center & Continue",
+      reviveSub: "(Rewarded Ad)",
+      shareBtn: "📤 Share Score",
+      playAgainBtn: "Play Again",
+      rewardTitle: "Rewarded Ad Preview",
+      rewardSub: "In portal builds, a rewarded video ad will play here.",
+      adBlockingText: "Loading ad...",
+      stageModalTitle: "LUNA Neon Stages",
+      stageModalSub: "Reach target scores to unlock original virtual idol backdrops.",
+      lockScore: (n) => `Unlock at ${n.toLocaleString()}`,
+      lockedBtn: "Locked",
+      activeBtn: "Active ✓",
+      applyBtn: "Apply",
+      viewBtn: "View",
+      previewUsingBtn: "Currently Active ✓",
+      previewUseBtn: "Use This Backdrop",
+      shareTitle: "NEON GRID 8x8 - Block Puzzle",
+      shareText: (s, b, stageName, url) =>
+        [
+          "🎮 NEON GRID 8x8 Challenge!",
+          `Score: ${s.toLocaleString()} (Best: ${b.toLocaleString()})`,
+          `Stage: ${stageName}`,
+          `Play now 👉 ${url}`,
+        ].join("\n"),
+      shareDone: "Shared!",
+      shareCopied: "Score copied to clipboard!",
+      shareFailed: "Copy failed. Please share the link manually.",
+      infoTitle: "How to Play & Privacy Policy",
+      infoHtml: `
+        <h3>How to Play</h3>
+        <ul>
+          <li>Drag any of the 3 blocks onto the 8x8 neon grid.</li>
+          <li>Fill a full row or column of 8 cells to clear lines and score points.</li>
+          <li>Clear multiple lines at once or on consecutive turns for <strong>Combo Bonuses</strong>.</li>
+          <li>Reach 150, 500, and 1,200 points to unlock virtual K-pop idol <strong>LUNA</strong> stage backdrops.</li>
+          <li>Use Continue once per game to clear the center 4x4 area.</li>
+        </ul>
+        <h3 id="privacy-section">Privacy Policy</h3>
+        <p>NEON GRID 8x8 stores your high score, unlocked stages, language, and sound preference locally in your browser (localStorage) without requiring registration.</p>
+        <p>When hosted on web game portals or paired with analytics/ad services, third-party SDKs may process anonymous usage or ad delivery data under their respective privacy policies.</p>
+      `,
+    },
+  };
 
   const STAGES = [
     {
       id: "classic",
       stageNum: 0,
-      name: "STAGE 0 · 기본 그리드",
-      shortName: "기본 네온 그리드",
-      desc: "퍼즐 집중에 최적화된 오리지널 다크 배경",
+      name: { ko: "STAGE 0 · 기본 그리드", en: "STAGE 0 · Classic Grid" },
+      shortName: { ko: "기본 네온 그리드", en: "Classic Neon Grid" },
+      desc: {
+        ko: "퍼즐 집중에 최적화된 오리지널 다크 배경",
+        en: "Clean dark neon grid built for pure focus",
+      },
       unlockScore: 0,
       image: null,
     },
     {
       id: "studio",
       stageNum: 1,
-      name: "STAGE 1 · 루나 연습실",
-      shortName: "루나(LUNA) 연습실",
-      desc: "심야 네온 연습실의 가상 아이돌 루나",
+      name: { ko: "STAGE 1 · 루나 연습실", en: "STAGE 1 · LUNA Studio" },
+      shortName: { ko: "루나(LUNA) 연습실", en: "LUNA Practice Studio" },
+      desc: {
+        ko: "심야 네온 연습실의 가상 아이돌 루나",
+        en: "Virtual idol LUNA in a midnight neon dance studio",
+      },
       unlockScore: 150,
       image: "assets/stage-1-studio.jpg",
     },
     {
       id: "showcase",
       stageNum: 2,
-      name: "STAGE 2 · 네온 쇼케이스",
-      shortName: "네온 쇼케이스 무대",
-      desc: "사이버펑크 레이저와 홀로그램 쇼케이스",
+      name: { ko: "STAGE 2 · 네온 쇼케이스", en: "STAGE 2 · Neon Showcase" },
+      shortName: { ko: "네온 쇼케이스 무대", en: "Neon Showcase Stage" },
+      desc: {
+        ko: "사이버펑크 레이저와 홀로그램 쇼케이스",
+        en: "Cyberpunk lasers and holographic showcase stage",
+      },
       unlockScore: 500,
       image: "assets/stage-2-showcase.jpg",
     },
     {
       id: "dome",
       stageNum: 3,
-      name: "STAGE 3 · 돔 콘서트 피날레",
-      shortName: "돔 콘서트 피날레",
-      desc: "응원봉 물결 속 슈퍼스타 돔 피날레",
+      name: { ko: "STAGE 3 · 돔 콘서트 피날레", en: "STAGE 3 · Dome Finale" },
+      shortName: { ko: "돔 콘서트 피날레", en: "Dome Concert Finale" },
+      desc: {
+        ko: "응원봉 물결 속 슈퍼스타 돔 피날레",
+        en: "Superstar dome finale surrounded by glowing lightsticks",
+      },
       unlockScore: 1200,
       image: "assets/stage-3-dome.jpg",
     },
@@ -102,6 +226,7 @@
   const stageNextLabelEl = document.getElementById("stage-next-label");
   const stageProgressFillEl = document.getElementById("stage-progress-fill");
   const stageBgImageEl = document.getElementById("stage-bg-image");
+  const langBtn = document.getElementById("lang-btn");
   const soundBtn = document.getElementById("sound-btn");
   const restartBtn = document.getElementById("restart-btn");
   const infoBtn = document.getElementById("info-btn");
@@ -130,6 +255,7 @@
   const openPrivacyLink = document.getElementById("open-privacy-link");
 
   // 상태
+  let lang = loadLanguage();
   let board = createEmptyBoard();
   let tray = [null, null, null];
   let score = 0;
@@ -141,6 +267,7 @@
   let reviveUsed = false;
   let isAnimating = false;
   let soundEnabled = loadSoundPreference();
+  let adMuted = false;
   let audioCtx = null;
 
   // 드래그 상태
@@ -262,20 +389,76 @@
     renderStageGallery();
   }
 
+  function loadLanguage() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_LANG);
+      if (saved === "ko" || saved === "en") return saved;
+    } catch {
+      // ignore
+    }
+    const navLang = (navigator.language || "").toLowerCase();
+    return navLang.startsWith("ko") ? "ko" : "en";
+  }
+
+  function saveLanguage(nextLang) {
+    try {
+      localStorage.setItem(STORAGE_KEY_LANG, nextLang);
+    } catch {
+      // ignore
+    }
+  }
+
+  function t() {
+    return I18N[lang] || I18N.en;
+  }
+
+  function applyLanguage() {
+    const dict = t();
+    document.documentElement.lang = lang;
+    document.title = dict.pageTitle;
+    langBtn.textContent = lang === "ko" ? "EN" : "KO";
+
+    openGuideLink.textContent = dict.guideLink;
+    openPrivacyLink.textContent = dict.privacyLink;
+
+    document.getElementById("gameover-sub").textContent = dict.gameoverSub;
+    document.getElementById("final-score-label").textContent = dict.finalScoreLabel;
+    document.getElementById("final-best-label").textContent = dict.finalBestLabel;
+    document.getElementById("revive-label").textContent = dict.reviveLabel;
+    document.getElementById("revive-sub").textContent = dict.reviveSub;
+    shareScoreBtn.textContent = dict.shareBtn;
+    playAgainBtn.textContent = dict.playAgainBtn;
+
+    document.getElementById("reward-title").textContent = dict.rewardTitle;
+    document.getElementById("reward-sub").textContent = dict.rewardSub;
+    document.getElementById("ad-blocking-text").textContent = dict.adBlockingText;
+
+    document.getElementById("stage-modal-title").textContent = dict.stageModalTitle;
+    document.getElementById("stage-modal-sub").textContent = dict.stageModalSub;
+    document.getElementById("info-title").textContent = dict.infoTitle;
+    document.getElementById("info-content").innerHTML = dict.infoHtml;
+
+    updateStageStripUI();
+    if (!stageModal.classList.contains("hidden")) {
+      renderStageGallery();
+    }
+  }
+
   function updateStageStripUI() {
+    const dict = t();
     const current = getStageById(selectedStageId);
-    stageCurrentNameEl.textContent = `★ ${current.name}`;
+    stageCurrentNameEl.textContent = `★ ${current.name[lang]}`;
 
     const nextLocked = STAGES.find((s) => !unlockedStages.has(s.id));
     if (!nextLocked) {
-      stageNextLabelEl.textContent = "모든 스테이지 해금 완료 ★";
+      stageNextLabelEl.textContent = dict.allUnlocked;
       stageProgressFillEl.style.width = "100%";
       return;
     }
 
     const progressScore = Math.max(score, bestScore);
     const pct = Math.min(100, Math.max(0, Math.round((progressScore / nextLocked.unlockScore) * 100)));
-    stageNextLabelEl.textContent = `다음 해금 ${nextLocked.unlockScore.toLocaleString()}점`;
+    stageNextLabelEl.textContent = dict.nextUnlock(nextLocked.unlockScore);
     stageProgressFillEl.style.width = `${pct}%`;
   }
 
@@ -296,7 +479,7 @@
       saveSelectedStage(newlyUnlocked.id);
       applySelectedStage();
       playSound("unlock");
-      showFloatingText(`✨ ${newlyUnlocked.shortName} 해금!`);
+      showFloatingText(t().stageUnlockedToast(newlyUnlocked.shortName[lang]));
       window.AnalyticsManager?.track("stage_unlock", {
         stage_id: newlyUnlocked.id,
         score,
@@ -308,7 +491,7 @@
 
   // Web Audio API 효과음 합성 (외부 오디오 파일 불필요)
   function ensureAudioCtx() {
-    if (!soundEnabled) return null;
+    if (!soundEnabled || adMuted) return null;
     if (!audioCtx) {
       const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
       if (AudioContextCtor) {
@@ -770,7 +953,7 @@
         spawnCellParticles(r, c, PALETTE[Math.max(0, colorIdx)].particle);
       });
 
-      const msg = combo > 1 ? `${totalLines}줄 클리어! COMBO x${combo} (+${lineBonus})` : `+${lineBonus}`;
+      const msg = combo > 1 ? t().lineClearCombo(totalLines, combo, lineBonus) : `+${lineBonus}`;
       showFloatingText(msg);
 
       setTimeout(() => {
@@ -881,6 +1064,7 @@
   }
 
   function triggerGameOver() {
+    window.AdManager?.gameplayStop();
     playSound("gameover");
     finalScoreEl.textContent = score.toLocaleString();
     finalBestEl.textContent = bestScore.toLocaleString();
@@ -895,16 +1079,12 @@
   }
 
   async function shareScore() {
+    const dict = t();
     const currentStage = getStageById(selectedStageId);
     const gameUrl = window.location.href.startsWith("http")
       ? window.location.href
       : "https://nick-1007.github.io/block_puzzle/";
-    const shareText = [
-      `🎮 NEON GRID 8x8 기록 도전!`,
-      `이번 점수: ${score.toLocaleString()}점 (최고 ${bestScore.toLocaleString()}점)`,
-      `현재 무대: ${currentStage.name}`,
-      `바로 플레이 👉 ${gameUrl}`,
-    ].join("\n");
+    const shareText = dict.shareText(score, bestScore, currentStage.name[lang], gameUrl);
 
     window.AnalyticsManager?.track("share_score", {
       score,
@@ -915,11 +1095,11 @@
     if (navigator.share) {
       try {
         await navigator.share({
-          title: "NEON GRID 8x8 - 블록 퍼즐",
+          title: dict.shareTitle,
           text: shareText,
           url: gameUrl,
         });
-        shareFeedbackEl.textContent = "공유가 완료되었습니다!";
+        shareFeedbackEl.textContent = dict.shareDone;
         return;
       } catch (err) {
         if (err && err.name === "AbortError") return;
@@ -939,9 +1119,9 @@
         document.execCommand("copy");
         ta.remove();
       }
-      shareFeedbackEl.textContent = "기록이 복사되었습니다! 카톡이나 SNS에 붙여넣기 하세요.";
+      shareFeedbackEl.textContent = dict.shareCopied;
     } catch {
-      shareFeedbackEl.textContent = "복사에 실패했습니다. 링크를 직접 공유해 주세요.";
+      shareFeedbackEl.textContent = dict.shareFailed;
     }
   }
 
@@ -977,15 +1157,16 @@
     }
 
     playSound("revive");
-    showFloatingText("이어하기 완료!");
+    showFloatingText(t().revivedToast);
     window.AnalyticsManager?.track("reward_revive", { score });
     renderBoard(null);
     renderTray();
+    window.AdManager?.gameplayStart();
   }
 
-  function startNewGame(withInterstitial = false) {
+  async function startNewGame(withInterstitial = false) {
     if (withInterstitial) {
-      window.AdManager.showInterstitialIfReady();
+      await window.AdManager.showInterstitialIfReady();
     }
     cancelDrag();
     board = createEmptyBoard();
@@ -998,6 +1179,7 @@
     renderBoard(null);
     renderTray();
     updateScoreUI();
+    window.AdManager?.gameplayStart();
     window.AnalyticsManager?.track("game_start");
   }
 
@@ -1019,6 +1201,7 @@
   shareScoreBtn.addEventListener("click", shareScore);
 
   function renderStageGallery() {
+    const dict = t();
     stageGridEl.innerHTML = "";
     for (const stage of STAGES) {
       const unlocked = unlockedStages.has(stage.id);
@@ -1034,7 +1217,7 @@
       if (stage.image) {
         const img = document.createElement("img");
         img.src = stage.image;
-        img.alt = stage.shortName;
+        img.alt = stage.shortName[lang];
         img.loading = "lazy";
         thumb.appendChild(img);
       } else {
@@ -1052,7 +1235,7 @@
         const icon = document.createElement("span");
         icon.textContent = "🔒";
         const label = document.createElement("div");
-        label.textContent = `${stage.unlockScore.toLocaleString()}점 해금`;
+        label.textContent = dict.lockScore(stage.unlockScore);
         lockOverlay.appendChild(icon);
         lockOverlay.appendChild(label);
         thumb.appendChild(lockOverlay);
@@ -1063,11 +1246,11 @@
 
       const title = document.createElement("div");
       title.className = "stage-card-title";
-      title.textContent = stage.name;
+      title.textContent = stage.name[lang];
 
       const desc = document.createElement("div");
       desc.className = "stage-card-desc";
-      desc.textContent = stage.desc;
+      desc.textContent = stage.desc[lang];
 
       const actions = document.createElement("div");
       actions.className = "stage-card-actions";
@@ -1076,13 +1259,13 @@
       equipBtn.type = "button";
       equipBtn.className = active ? "stage-mini-btn primary" : "stage-mini-btn";
       if (!unlocked) {
-        equipBtn.textContent = "잠금";
+        equipBtn.textContent = dict.lockedBtn;
         equipBtn.disabled = true;
       } else if (active) {
-        equipBtn.textContent = "적용 중 ✓";
+        equipBtn.textContent = dict.activeBtn;
         equipBtn.disabled = true;
       } else {
-        equipBtn.textContent = "적용하기";
+        equipBtn.textContent = dict.applyBtn;
         equipBtn.addEventListener("click", () => selectStage(stage.id));
       }
       actions.appendChild(equipBtn);
@@ -1091,7 +1274,7 @@
         const viewBtn = document.createElement("button");
         viewBtn.type = "button";
         viewBtn.className = "stage-mini-btn";
-        viewBtn.textContent = "감상";
+        viewBtn.textContent = dict.viewBtn;
         viewBtn.addEventListener("click", () => openArtPreview(stage));
         actions.appendChild(viewBtn);
       }
@@ -1107,33 +1290,56 @@
   }
 
   function openStageModal() {
+    window.AdManager?.gameplayStop();
     renderStageGallery();
     stageModal.classList.remove("hidden");
   }
 
+  function closeStageModal() {
+    stageModal.classList.add("hidden");
+    if (gameoverModal.classList.contains("hidden") && infoModal.classList.contains("hidden")) {
+      window.AdManager?.gameplayStart();
+    }
+  }
+
   function openArtPreview(stage) {
     if (!stage || !stage.image) return;
+    const dict = t();
     previewStageId = stage.id;
-    artPreviewTitleEl.textContent = stage.name;
+    artPreviewTitleEl.textContent = stage.name[lang];
     artPreviewImgEl.src = stage.image;
     usePreviewStageBtn.textContent =
-      selectedStageId === stage.id ? "현재 적용 중인 배경 ✓" : "이 배경 적용하기";
+      selectedStageId === stage.id ? dict.previewUsingBtn : dict.previewUseBtn;
     usePreviewStageBtn.disabled = selectedStageId === stage.id;
     artPreviewModal.classList.remove("hidden");
   }
 
   function openInfoModal(scrollToPrivacy = false) {
+    window.AdManager?.gameplayStop();
     infoModal.classList.remove("hidden");
     if (scrollToPrivacy) {
       document.getElementById("privacy-section")?.scrollIntoView({ behavior: "smooth" });
     }
   }
 
+  function closeInfoModal() {
+    infoModal.classList.add("hidden");
+    if (gameoverModal.classList.contains("hidden") && stageModal.classList.contains("hidden")) {
+      window.AdManager?.gameplayStart();
+    }
+  }
+
+  langBtn.addEventListener("click", () => {
+    lang = lang === "ko" ? "en" : "ko";
+    saveLanguage(lang);
+    applyLanguage();
+  });
+
   stageHeaderBtn.addEventListener("click", openStageModal);
   stageStripBtn.addEventListener("click", openStageModal);
-  closeStageBtn.addEventListener("click", () => stageModal.classList.add("hidden"));
+  closeStageBtn.addEventListener("click", closeStageModal);
   stageModal.addEventListener("click", (e) => {
-    if (e.target === stageModal) stageModal.classList.add("hidden");
+    if (e.target === stageModal) closeStageModal();
   });
 
   closeArtPreviewBtn.addEventListener("click", () => artPreviewModal.classList.add("hidden"));
@@ -1150,9 +1356,9 @@
   infoBtn.addEventListener("click", () => openInfoModal(false));
   openGuideLink.addEventListener("click", () => openInfoModal(false));
   openPrivacyLink.addEventListener("click", () => openInfoModal(true));
-  closeInfoBtn.addEventListener("click", () => infoModal.classList.add("hidden"));
+  closeInfoBtn.addEventListener("click", closeInfoModal);
   infoModal.addEventListener("click", (e) => {
-    if (e.target === infoModal) infoModal.classList.add("hidden");
+    if (e.target === infoModal) closeInfoModal();
   });
 
   window.addEventListener("resize", () => {
@@ -1160,10 +1366,22 @@
   });
 
   // 초기화
-  window.AnalyticsManager?.init();
-  window.AdManager?.init();
-  updateSoundButton();
-  applySelectedStage();
-  initBoardDOM();
-  startNewGame(false);
+  async function bootstrap() {
+    window.AnalyticsManager?.init();
+    await window.AdManager?.init({
+      onPauseAudio: () => {
+        adMuted = true;
+      },
+      onResumeAudio: () => {
+        adMuted = false;
+      },
+    });
+    updateSoundButton();
+    applyLanguage();
+    applySelectedStage();
+    initBoardDOM();
+    await startNewGame(false);
+  }
+
+  bootstrap();
 })();
