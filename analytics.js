@@ -11,9 +11,9 @@
  */
 (function (global) {
   const ANALYTICS_CONFIG = {
-    provider: "gtm", // "none" | "gtm" | "ga4" | "cloudflare"
-    gtmId: "GTM-PB9T4BZ5",
-    ga4MeasurementId: "", // 예: "G-XXXXXXXXXX"
+    provider: "ga4", // "none" | "gtm" | "ga4" | "cloudflare"
+    gtmId: "",
+    ga4MeasurementId: "G-C7W56PV30Z",
     cloudflareToken: "",
   };
 
@@ -69,7 +69,18 @@
         ANALYTICS_CONFIG.ga4MeasurementId &&
         /^G-[A-Z0-9]+$/i.test(ANALYTICS_CONFIG.ga4MeasurementId)
       ) {
-        this._initGA4(ANALYTICS_CONFIG.ga4MeasurementId);
+        global.dataLayer = global.dataLayer || [];
+        if (typeof global.gtag !== "function") {
+          global.gtag = function gtag() {
+            global.dataLayer.push(arguments);
+          };
+        }
+        const existing = document.querySelector(
+          `script[src*="gtag/js?id=${ANALYTICS_CONFIG.ga4MeasurementId}"]`
+        );
+        if (!existing) {
+          this._initGA4(ANALYTICS_CONFIG.ga4MeasurementId);
+        }
       } else if (
         ANALYTICS_CONFIG.provider === "cloudflare" &&
         ANALYTICS_CONFIG.cloudflareToken
